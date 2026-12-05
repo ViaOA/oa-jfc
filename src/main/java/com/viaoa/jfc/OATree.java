@@ -906,6 +906,10 @@ public class OATree extends JTree implements TreeExpansionListener, TreeSelectio
 	 *
 	 * @see #getTreePath(Object...)
 	 */
+    public void setSelectedNode(Object obj) {
+        if (obj == null) setSelectedNode((Object[]) null);
+        else setSelectedNode( new Object[] {obj});
+    }
 	public void setSelectedNode(Object... objects) {
 		try {
 			bSettingSelectedNode = true;
@@ -2143,7 +2147,7 @@ public class OATree extends JTree implements TreeExpansionListener, TreeSelectio
 				b = false;
 			}
 
-			if (b) {
+			if (b && liRev != null) {
 				hx.setSharedHub((Hub) liRev.getValue(ao), false);
 			}
 		}

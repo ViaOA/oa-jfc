@@ -207,6 +207,10 @@ public class OAButton extends JButton implements OATableComponent, OAJfcComponen
 		} else if (command == ButtonCommand.Search) {
 //qqqqqqqqqqqqqqqqqqqqqqqqqqqqq			
 			control = new OAButtonController(hub, enabledMode, command, HubChangeListener.Type.HubValid, true, true);
+			
+//was: control = new OAButtonController(hub, ButtonEnabledMode.HubIsValid, command, HubChangeListener.Type.HubValid, false, false) {
+			
+			
 		} else if (command == ButtonCommand.Select) {
 
 			control = new OAButtonController(hub, ButtonEnabledMode.HubIsValid, command, HubChangeListener.Type.HubValid, false, false);
@@ -312,6 +316,7 @@ public class OAButton extends JButton implements OATableComponent, OAJfcComponen
 		case NewManual:
 		case AddManual:
 		case Paste:
+        case Search:
 			enabledMode = ButtonEnabledMode.HubIsValid;
 			break;
 		case HubSearch:
