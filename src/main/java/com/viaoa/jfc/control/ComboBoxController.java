@@ -29,6 +29,7 @@ import com.viaoa.converter.OAConv;
 import com.viaoa.hub.Hub;
 import com.viaoa.hub.HubEvent;
 import com.viaoa.hub.listener.HubChangeListener;
+import com.viaoa.jfc.OATable;
 import com.viaoa.lang.OAString;
 import com.viaoa.object.OAObject;
 import com.viaoa.undo.OAUndoManager;
@@ -476,22 +477,41 @@ public class ComboBoxController extends OAJfcController implements FocusListener
 			s = " "; // if length == 0 then Jlist, wont show any
 		}
 
+		//qqqqqqq wip:
+		int posReal = ComboBoxController.this.comboBox.getSelectedIndex();
+		
+		
 		if (renderer instanceof JLabel) {
 			JLabel lbl = (JLabel) renderer;
-
+//qqqqqqqqqqqqq wip:
+			if (posReal >= 0 && index == posReal) {
+                lbl.setBackground(list.getSelectionBackground());
+                lbl.setForeground(list.getSelectionForeground());
+			}
+			else if (isSelected) {  // mouseover
+                lbl.setBackground(OATable.COLOR_MouseOver);
+                lbl.setForeground(list.getForeground());
+			}
+			else {
+                lbl.setBackground(list.getBackground());
+                lbl.setForeground(list.getForeground());
+			}
+			
+			
+/*qqqqqqqqqqqq was;			
 			if (!isSelected) {
 				lbl.setBackground(list.getBackground());
 				lbl.setForeground(list.getForeground());
 			}
-
+			else {
+                lbl.setBackground(list.getSelectionBackground());
+                lbl.setForeground(list.getSelectionForeground());
+            }
+*/
 			if (!bDone) {
 				lbl.setText(s);
 			}
 
-			if (isSelected) {
-				lbl.setBackground(list.getSelectionBackground());
-				lbl.setForeground(list.getSelectionForeground());
-			}
 		}
 		return renderer;
 	}

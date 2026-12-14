@@ -1338,7 +1338,7 @@ public class OATree extends JTree implements TreeExpansionListener, TreeSelectio
 				if (row == rowLastMouse2 && rowLastMouse2 >= 0) {
 					if (!selected) {
 						lbl.setBackground(OATable.COLOR_MouseOver);
-						lbl.setForeground(Color.white);
+						//lbl.setForeground(Color.white);
 						lbl.setOpaque(true);
 					}
 				}

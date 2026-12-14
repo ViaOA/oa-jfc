@@ -2106,6 +2106,18 @@ public class ButtonController extends OAJfcController implements ActionListener 
 				break;
 			case WizardNew:
 			case New:
+                if (hub != null) {
+                    flag = hub.isValid();
+                }
+                if (flag && !bAnyTime && !bMasterControl && (oaObj == null || oaObj.getChanged())) {
+                    flag = false;
+                }
+                if (flag && !getOA().internal().hubs().addRemove().isAllowAddRemove(getHub())) {
+                    flag = (hub.getSize() == 0);
+                    break;
+                }
+                flag = flag && getOA().internal().objects().rules().getAllowNewObject(getHub());
+			    break;
 			case Insert:
 			case Add:
 				if (hub != null) {

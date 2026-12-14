@@ -23,6 +23,7 @@ import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Enumeration;
 import java.util.Map.Entry;
 import java.util.Properties;
@@ -43,6 +44,7 @@ import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.plaf.ColorUIResource;
+import javax.swing.plaf.FontUIResource;
 
 import com.viaoa.jfc.border.CustomLineBorder;
 
@@ -542,19 +544,19 @@ public class OAJfcUtil {
 	public final static Color colorBackgroundDarker = new Color(203, 220, 236);
 	public final static Color colorBackgroundDarkest = new Color(94, 147, 212);
 
-	public static String setLookAndFeel(String laf) throws Exception {
-		if (laf == null || laf.trim().length() == 0) {
-			laf = UIManager.getCrossPlatformLookAndFeelClassName();
-			// laf = UIManager.getSystemLookAndFeelClassName();
-		}
-
+/*was:
+    public static String setLookAndFeel(String laf) throws Exception {
+        if (laf == null || laf.trim().length() == 0) {
+            laf = UIManager.getCrossPlatformLookAndFeelClassName();
+            // laf = UIManager.getSystemLookAndFeelClassName();
+        }
+    }	
+*/	
+  
+	
+	public static void setOALookAndFeel() throws Exception {
+        String laf = UIManager.getCrossPlatformLookAndFeelClassName();
 		UIManager.setLookAndFeel(laf);
-
-		// change gray background to light blue'ish
-		// codes:  https://link.springer.com/content/pdf/bbm%3A978-1-4302-0033-8%2F1.pdf
-
-		// google: "Java UIManager color keys"
-		//   https://alvinalexander.com/java/java-uimanager-color-keys-list
 
 		ArrayList<String> al = new ArrayList<>();
 		UIDefaults uid = UIManager.getLookAndFeelDefaults();
@@ -585,7 +587,73 @@ public class OAJfcUtil {
 		UIManager.put("TextField.disabledBackground", new ColorUIResource(Color.white));
 		UIManager.put("TextField.inactiveBackground", new ColorUIResource(colorBackgroundLighter)); // txt.setEditable(false);
 
-		return laf;
+		UIDefaults defaults = UIManager.getLookAndFeelDefaults();
+		for (Object key : defaults.keySet().toArray()) {
+		    Object value = defaults.get(key);
+		    if (value instanceof Font) {
+		        Font font = (Font) value;
+		        UIManager.put(key,
+		            new FontUIResource(font.deriveFont(Font.PLAIN, 14f)));
+		    }
+		}		
+		
+		UIManager.put("swing.boldMetal", Boolean.FALSE);
+
+        Object objx = UIManager.get("Table.rowHeight");       
+		if (objx != null) {
+		    //UIManager.put("Table.rowHeight", 84);		
+		    //objx = UIManager.get("Table.rowHeight");
+		}
+
+		UIManager.put("Table.gridColor", new ColorUIResource(220, 228, 235));		
+		
+		/*
+		String[] fontKeys = {
+		    "Label.font",
+		    "Table.font",
+		    "TableHeader.font",
+		    "TextField.font",
+		    "FormattedTextField.font",
+		    "ComboBox.font",
+		    "TabbedPane.font",
+		    "Button.font",
+		    "ToggleButton.font",
+		    "Tree.font",
+		    "RadioButton.font",
+		    "CheckBox.font",
+		    "TitledBorder.font",
+		    "Menu.font",
+		    "MenuItem.font",
+		    "CheckBoxMenuItem.font",
+		    "RadioButtonMenuItem.font",
+		    "PopupMenu.font"
+		};
+		for (String key : fontKeys) {
+		    Font font = UIManager.getFont(key);
+		    if (font != null) {
+		        UIManager.put(key, new FontUIResource(font.deriveFont(Font.PLAIN)));
+		    }
+		}		
+		*/
+		
+		Object gradient = Arrays.asList(
+	        0.3f, 0.0f,
+	        new ColorUIResource(0xF4F4F4),
+	        new ColorUIResource(0xF8F8F8),
+	        new ColorUIResource(0xEEEEEE)
+	    );
+
+        UIManager.put("ScrollBar.gradient", gradient);        
+
+        gradient = Arrays.asList(
+            0.3f, 0.0f,
+            new ColorUIResource(0xEEF2F6),
+            new ColorUIResource(0xFAFBFD),
+            new ColorUIResource(0xE0E7EE)
+        );
+        
+        UIManager.put("Button.gradient", gradient);
+		UIManager.put("ToggleButton.gradient", gradient);
 	}
 
 	// 20181210

@@ -1482,7 +1482,12 @@ public class OAJfcController extends HubListenerAdapter {
 
 		String tt;
 		if (component != null) {
-			tt = "Comp=" + component.getClass().getSimpleName();
+		    tt = component.getClass().getSimpleName();
+			if ("".equals(tt)) {
+			    Class cx = component.getClass().getSuperclass();
+			    if (cx != null) tt += cx.getSimpleName();
+			}
+		    tt = "Comp=" + tt;
 		} else {
 			tt = "no component";
 		}
@@ -1495,13 +1500,13 @@ public class OAJfcController extends HubListenerAdapter {
 		if (changeListener != null) {
 			String s = changeListener.getToolTipText();
 			if (OAString.isNotEmpty(s)) {
-				tt += "<br>" + "hcl=" + s;
+				tt += "<br>hcl=" + s;
 			}
 		}
 		if (changeListenerEnabled != null) {
 			String s = changeListenerEnabled.getToolTipText();
 			if (OAString.isNotEmpty(s)) {
-				tt += "<br>" + "Enabled=" + s;
+				tt += "<br>Enabled=" + component.isEnabled() + ", " + s;
 			}
 		}
 		if (changeListenerVisible != null) {

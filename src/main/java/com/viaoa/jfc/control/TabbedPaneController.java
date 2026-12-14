@@ -264,7 +264,7 @@ public class TabbedPaneController {
                             }
 
                             lbl.setBackground(OATable.COLOR_MouseOver);
-                            lbl.setForeground(Color.white);
+                            // lbl.setForeground(Color.white);
                             lbl.setOpaque(true);
                             
                             lblMouseMoveTab = lbl;

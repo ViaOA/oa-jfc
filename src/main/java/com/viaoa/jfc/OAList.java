@@ -697,7 +697,7 @@ public class OAList extends JList implements OATableComponent, DragGestureListen
         JLabel lbl = (JLabel) comp;
         
         if (index == mouseOverRow) {
-            lbl.setForeground(Color.white);
+            // lbl.setForeground(Color.white);
             lbl.setBackground(OATable.COLOR_MouseOver);
         }
 

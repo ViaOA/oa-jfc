@@ -21,6 +21,7 @@ import java.awt.Event;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.FontMetrics;
+import java.awt.Graphics;
 import java.awt.Insets;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -207,11 +208,12 @@ public class OATable extends JTable implements DragGestureListener, DropTargetLi
 	public static final Color COLOR_Even = new Color(249, 255, 255);
 	public static final Color COLOR_Focus = UIManager.getColor("Table.foreground");
 
-	public static final Color COLOR_MouseOver = OAJfcUtil.colorBackgroundDarkest;
+	public static final Color COLOR_MouseOver = OAJfcUtil.colorBackgroundDarker;
 	// public static final Color COLOR_MouseOver = new Color(0, 0, 110);
 
 	public static final Color COLOR_Change_Foreground = Color.yellow;
-	public static final Color COLOR_Change_Background = new Color(0, 0, 105);
+    public static final Color COLOR_Change_Background = OAJfcUtil.colorBackgroundDarkest;
+	//was: public static final Color COLOR_Change_Background = new Color(0, 0, 105);
 	public static final Border BORDER_Change = new LineBorder(COLOR_Change_Background, 1);
 
 	public static final Color COLOR_Focus_Forground = UIManager.getColor("Table.background");
@@ -311,8 +313,10 @@ public class OATable extends JTable implements DragGestureListener, DropTargetLi
 
 		setIntercellSpacing(new Dimension(6, 2));
 		int x = getRowHeight();
-		setRowHeight(x + 2);
-
+		// 20261214		
+		setRowHeight(x + 8);
+		//was: setRowHeight(x + 2);
+		
 		// 20190207 changed back to true
 		getTableHeader().setReorderingAllowed(true);
 
@@ -4253,7 +4257,7 @@ public class OATable extends JTable implements DragGestureListener, DropTargetLi
            }
        }
        else if (hasFocus) {
-           fg = Color.white;
+           // fg = Color.white; removed 20261214
            bg = COLOR_MouseOver;
            border = BORDER_Focus;
        } 
@@ -4264,7 +4268,7 @@ public class OATable extends JTable implements DragGestureListener, DropTargetLi
            }
 
            if (wasMouseOver) {
-               fg = Color.white;
+               // fg = Color.white;
                bg = COLOR_MouseOver;
                border = BORDER_Focus;
            }
@@ -5184,7 +5188,7 @@ class PanelHeaderRenderer extends JPanel implements TableCellRenderer {
 		}
 		Border border = new CustomLineBorder(0, 0, 2, 0, c);
 		setBorder(border);
-
+		
 		button = new JButton() {
 			@Override
 			public Dimension getPreferredSize() {
@@ -5201,6 +5205,11 @@ class PanelHeaderRenderer extends JPanel implements TableCellRenderer {
 		button.setHorizontalTextPosition(SwingConstants.LEFT);
 		add(button, BorderLayout.NORTH);
 
+		// 20261214		
+     	button.setContentAreaFilled(false);
+	    button.setBackground(new Color(0xF1F3F5));
+	    button.setOpaque(true);		
+		
 		label = new JLabel(" ") {
 			@Override
 			public Dimension getPreferredSize() {
