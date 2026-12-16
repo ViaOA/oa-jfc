@@ -297,7 +297,7 @@ public abstract class AutoCompleteList extends AutoCompleteBase {
 				// lbl.setForeground(Color.white);
 				lbl.setBackground(OATable.COLOR_MouseOver);
 				s = lbl.getText();
-				s = OAString.convert(s, "background:yellow", "background:green"); // change html hilite (OAString.hilite) from yellow to green (looks cool ha)
+				// s = OAString.convert(s, "background:yellow", "background:green"); // change html hilite (OAString.hilite) from yellow to green
 				lbl.setText(s);
 			}
 			return comp;

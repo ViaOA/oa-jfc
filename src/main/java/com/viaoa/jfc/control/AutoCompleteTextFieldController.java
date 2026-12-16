@@ -25,6 +25,7 @@ import com.viaoa.hub.Hub;
 import com.viaoa.hub.HubEvent;
 import com.viaoa.hub.listener.HubChangeListener;
 import com.viaoa.jfc.text.autocomplete.AutoCompleteList;
+import com.viaoa.lang.OAStr;
 import com.viaoa.lang.OAString;
 import com.viaoa.object.OAObject;
 import com.viaoa.template.OATemplate;
@@ -211,7 +212,9 @@ public class AutoCompleteTextFieldController extends OAJfcController {
 					String displayValue;
 					if (!(obj instanceof OAObject) || getTemplateForDisplay() == null) {
 						displayValue = searchValue;
-						displayValue = OAString.hilite(displayValue, text);
+						
+						displayValue = OAStr.hilite(displayValue, text, "<b>", "</b>", true);
+						//was: displayValue = OAString.hilite(displayValue, text);
 					} else {
 						getTemplateForDisplay2().setHiliteOutputText(text);
 						displayValue = getTemplateForDisplay2().process((OAObject) obj);
